@@ -138,6 +138,14 @@ function splitLetters(text: string) {
   ));
 }
 
+function splitTypewriterText(text: string) {
+  return text.split("").map((character, index) => (
+    <span className="typewriter-char" key={`${character}-${index}`} aria-hidden="true">
+      {character === " " ? "\u00A0" : character}
+    </span>
+  ));
+}
+
 function Arrow({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -148,24 +156,6 @@ function Arrow({ className = "" }: { className?: string }) {
     >
       <path d="M3 15 15 3M7 3h8v8" stroke="currentColor" strokeLinecap="round" />
     </svg>
-  );
-}
-
-function WorldMap() {
-  return (
-    <div className="world-map-wrap">
-      <div className="world-map-stage">
-        <img
-          className="world-map-image"
-          src="/media/world-map.webp"
-          width={617}
-          height={350}
-          loading="lazy"
-          decoding="async"
-          alt="World map representing ECLYPSA Global reach"
-        />
-      </div>
-    </div>
   );
 }
 
@@ -286,6 +276,22 @@ export default function HomePage() {
           },
         });
       });
+
+      gsap.fromTo(
+        ".typewriter-char",
+        { opacity: 0.08 },
+        {
+          opacity: 1,
+          stagger: 0.045,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".impact-statement",
+            start: "top 82%",
+            end: "bottom 48%",
+            scrub: 0.65,
+          },
+        },
+      );
 
       if (!coarsePointer) {
         const track = document.querySelector<HTMLElement>(".ecosystem-track");
@@ -598,7 +604,15 @@ export default function HomePage() {
               beginning.
             </p>
           </div>
-          <WorldMap />
+          <div className="impact-statement" aria-label="From India to the world. We build to endure.">
+            <span className="impact-statement-line">
+              {splitTypewriterText("FROM INDIA TO THE WORLD.")}
+            </span>
+            <span className="impact-statement-line impact-statement-line-serif">
+              {splitTypewriterText("WE BUILD TO ENDURE.")}
+            </span>
+            <span className="typewriter-cursor" aria-hidden="true" />
+          </div>
           <div className="stats-grid">
             <div className="stat reveal">
               <span className="stat-value" data-value="6">0</span>
