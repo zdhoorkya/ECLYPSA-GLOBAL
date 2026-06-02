@@ -21,13 +21,15 @@ const divisions = [
     label: "Advanced Systems",
     copy: "Engineering resilient systems for the infrastructure challenges that define the next century.",
     note: "SYSTEMS / INFRASTRUCTURE",
+    href: "https://zdhoorkya.com",
   },
   {
     index: "02",
-    name: "ECLYPSA AI",
+    name: "PRIMPLA AI",
     label: "Intelligence",
     copy: "Developing applied intelligence that expands human capability across industries and borders.",
     note: "INTELLIGENCE / RESEARCH",
+    href: "https://primpla.com",
   },
   {
     index: "03",
@@ -35,6 +37,7 @@ const divisions = [
     label: "Movement",
     copy: "Reimagining how people, goods, and cities move through a connected, autonomous world.",
     note: "MOBILITY / LOGISTICS",
+    comingSoon: true,
   },
   {
     index: "04",
@@ -42,6 +45,7 @@ const divisions = [
     label: "Beyond Earth",
     copy: "Building the platforms and technologies that move civilization beyond familiar limits.",
     note: "AEROSPACE / EXPLORATION",
+    comingSoon: true,
   },
   {
     index: "05",
@@ -49,6 +53,7 @@ const divisions = [
     label: "Power",
     copy: "Advancing dependable energy systems for a world that cannot afford to stand still.",
     note: "ENERGY / RESILIENCE",
+    comingSoon: true,
   },
   {
     index: "06",
@@ -56,6 +61,7 @@ const divisions = [
     label: "Scale",
     copy: "Allocating patient capital to ambitious ideas with the power to compound for generations.",
     note: "CAPITAL / GROWTH",
+    comingSoon: true,
   },
 ];
 
@@ -117,10 +123,10 @@ const defaultCareers: CareerItem[] = [
 ];
 
 const regions = [
-  { id: "americas", name: "Americas", x: 164, y: 172, copy: "Strategic partnerships" },
-  { id: "emea", name: "EMEA", x: 375, y: 148, copy: "Research and enterprise" },
-  { id: "india", name: "India", x: 493, y: 197, copy: "Core operating hub" },
-  { id: "apac", name: "APAC", x: 603, y: 184, copy: "Emerging network" },
+  { id: "americas", name: "Americas", x: 133, y: 167, copy: "Strategic partnerships" },
+  { id: "emea", name: "EMEA", x: 304, y: 144, copy: "Research and enterprise" },
+  { id: "india", name: "India", x: 400, y: 192, copy: "Core operating hub" },
+  { id: "apac", name: "APAC", x: 489, y: 179, copy: "Emerging network" },
 ];
 
 const navItems = [
@@ -158,51 +164,44 @@ function WorldMap() {
 
   return (
     <div className="world-map-wrap" aria-label="ECLYPSA Global operating network">
-      <svg
-        className="world-map"
-        role="img"
-        viewBox="0 0 760 360"
-        aria-label="Stylized world map with four active regions"
-      >
-        <g className="map-grid">
-          {Array.from({ length: 13 }, (_, index) => (
-            <line key={`v-${index}`} x1={index * 64} x2={index * 64} y1="0" y2="360" />
-          ))}
-          {Array.from({ length: 7 }, (_, index) => (
-            <line key={`h-${index}`} x1="0" x2="760" y1={index * 60} y2={index * 60} />
-          ))}
-        </g>
-        <g className="map-land">
-          <path d="m77 107 44-35 61 7 40 42-12 43-32 23-15 53-33-14-8-50-44-19-18-28Z" />
-          <path d="m185 218 36 13 22 44-17 66-19-33-7-52Z" />
-          <path d="m316 93 47-28 59 8 34 25-9 24-48 3-12 20-51 3-28-25Z" />
-          <path d="m386 159 41-16 35 30 11 79-25 45-31-24-18-57Z" />
-          <path d="m448 105 63-45 98 16 76 48-29 31-55-6-40 28-44-6-25-37Z" />
-          <path d="m568 188 51 12 30 41-35 17-27-28Z" />
-          <path d="m641 259 46-9 35 33-16 26-54-11Z" />
-        </g>
-        <g className="map-routes">
-          <path d="M164 172Q319 67 493 197" />
-          <path d="M375 148Q452 105 493 197" />
-          <path d="M493 197Q559 129 603 184" />
-        </g>
-        {regions.map((region) => (
-          <g
-            className={`map-node ${selected === region.id ? "is-selected" : ""}`}
-            key={region.id}
-            onClick={() => setSelected(region.id)}
-            role="button"
-            tabIndex={0}
-            aria-label={`Select ${region.name}`}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") setSelected(region.id);
-            }}
-          >
-            <circle className="map-node-ring" cx={region.x} cy={region.y} r="13" />
-            <circle className="map-node-core" cx={region.x} cy={region.y} r="4" />
+      <div className="world-map-stage">
+        <Image
+          className="world-map-image"
+          src="/media/world-map.webp"
+          width={617}
+          height={350}
+          sizes="(max-width: 767px) 100vw, 92vw"
+          alt="World map"
+        />
+        <svg
+          className="world-map-overlay"
+          role="img"
+          viewBox="0 0 617 350"
+          aria-label="World map with four active regions"
+        >
+          <g className="map-routes">
+            <path d="M133 167Q258 65 400 192" />
+            <path d="M304 144Q366 102 400 192" />
+            <path d="M400 192Q453 126 489 179" />
           </g>
-        ))}
-      </svg>
+          {regions.map((region) => (
+            <g
+              className={`map-node ${selected === region.id ? "is-selected" : ""}`}
+              key={region.id}
+              onClick={() => setSelected(region.id)}
+              role="button"
+              tabIndex={0}
+              aria-label={`Select ${region.name}`}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") setSelected(region.id);
+              }}
+            >
+              <circle className="map-node-ring" cx={region.x} cy={region.y} r="13" />
+              <circle className="map-node-core" cx={region.x} cy={region.y} r="4" />
+            </g>
+          ))}
+        </svg>
+      </div>
       <div className="map-status" aria-live="polite">
         <span>ACTIVE REGION</span>
         <strong>{selectedRegion.name}</strong>
@@ -558,11 +557,12 @@ export default function HomePage() {
               </p>
             </div>
             <div className="ecosystem-track">
-              {divisions.map((division) => (
-                <article className="division-card" key={division.name}>
+              {divisions.map((division) => {
+                const cardContent = (
+                  <>
                   <div className="division-card-top">
                     <span>{division.index}</span>
-                    <span>{division.note}</span>
+                    <span>{division.comingSoon ? "COMING SOON" : division.note}</span>
                   </div>
                   <div className="division-card-main">
                     <p>{division.label}</p>
@@ -571,11 +571,27 @@ export default function HomePage() {
                     <p className="division-copy">{division.copy}</p>
                   </div>
                   <div className="division-card-bottom">
-                    <span>EXPLORE DIVISION</span>
-                    <Arrow />
+                    <span>{division.href ? "VISIT WEBSITE" : "PROJECT COMING SOON"}</span>
+                    {division.href ? <Arrow /> : <i aria-hidden="true" />}
                   </div>
-                </article>
-              ))}
+                  </>
+                );
+
+                return division.href ? (
+                  <a
+                    className="division-card division-card-link"
+                    href={division.href}
+                    key={division.name}
+                    aria-label={`Visit ${division.name} website`}
+                  >
+                    {cardContent}
+                  </a>
+                ) : (
+                  <article className="division-card is-coming-soon" key={division.name}>
+                    {cardContent}
+                  </article>
+                );
+              })}
               <div className="ecosystem-end">
                 <Image src="/brand/mark-black.png" width={569} height={813} alt="" />
                 <p>BUILT TO COMPOUND.</p>
