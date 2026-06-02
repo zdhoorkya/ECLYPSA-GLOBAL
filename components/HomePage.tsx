@@ -122,13 +122,6 @@ const defaultCareers: CareerItem[] = [
   { id: "04", title: "Investment Associate", location: "Mumbai", type: "Full-time" },
 ];
 
-const regions = [
-  { id: "americas", name: "Americas", x: 133, y: 167, copy: "Strategic partnerships" },
-  { id: "emea", name: "EMEA", x: 304, y: 144, copy: "Research and enterprise" },
-  { id: "india", name: "India", x: 400, y: 192, copy: "Core operating hub" },
-  { id: "apac", name: "APAC", x: 489, y: 179, copy: "Emerging network" },
-];
-
 const navItems = [
   ["Ecosystem", "#ecosystem"],
   ["Vision", "#vision"],
@@ -159,53 +152,18 @@ function Arrow({ className = "" }: { className?: string }) {
 }
 
 function WorldMap() {
-  const [selected, setSelected] = useState("india");
-  const selectedRegion = regions.find((region) => region.id === selected) ?? regions[2];
-
   return (
-    <div className="world-map-wrap" aria-label="ECLYPSA Global operating network">
+    <div className="world-map-wrap">
       <div className="world-map-stage">
-        <Image
+        <img
           className="world-map-image"
           src="/media/world-map.webp"
           width={617}
           height={350}
-          sizes="(max-width: 767px) 100vw, 92vw"
-          alt="World map"
+          loading="lazy"
+          decoding="async"
+          alt="World map representing ECLYPSA Global reach"
         />
-        <svg
-          className="world-map-overlay"
-          role="img"
-          viewBox="0 0 617 350"
-          aria-label="World map with four active regions"
-        >
-          <g className="map-routes">
-            <path d="M133 167Q258 65 400 192" />
-            <path d="M304 144Q366 102 400 192" />
-            <path d="M400 192Q453 126 489 179" />
-          </g>
-          {regions.map((region) => (
-            <g
-              className={`map-node ${selected === region.id ? "is-selected" : ""}`}
-              key={region.id}
-              onClick={() => setSelected(region.id)}
-              role="button"
-              tabIndex={0}
-              aria-label={`Select ${region.name}`}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") setSelected(region.id);
-              }}
-            >
-              <circle className="map-node-ring" cx={region.x} cy={region.y} r="13" />
-              <circle className="map-node-core" cx={region.x} cy={region.y} r="4" />
-            </g>
-          ))}
-        </svg>
-      </div>
-      <div className="map-status" aria-live="polite">
-        <span>ACTIVE REGION</span>
-        <strong>{selectedRegion.name}</strong>
-        <small>{selectedRegion.copy}</small>
       </div>
     </div>
   );

@@ -737,83 +737,19 @@ h2 em {
 }
 
 .world-map-stage {
-  position: relative;
+  display: flex;
+  min-height: 330px;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
-  background: #f4f4f1;
+  background: #050505;
+  padding: 26px 0;
 }
 
 .world-map-image {
   display: block;
-  width: 100%;
+  width: min(100%, 617px);
   height: auto;
-  filter: grayscale(1) contrast(0.72) brightness(1.28);
-  opacity: 0.56;
-}
-
-.world-map-overlay {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.map-routes path {
-  fill: none;
-  stroke: #82827d;
-  stroke-dasharray: 3 4;
-  stroke-width: 1;
-}
-
-.map-node {
-  cursor: pointer;
-  outline: none;
-}
-
-.map-node-ring {
-  fill: rgb(5 5 5 / 4%);
-  stroke: #070707;
-  stroke-width: 1;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.map-node.is-selected .map-node-ring {
-  animation: mapPulse 1.8s ease infinite;
-}
-
-.map-node-core {
-  fill: #050505;
-}
-
-@keyframes mapPulse {
-  50% { opacity: 0.28; transform: scale(1.65); }
-}
-
-.map-status {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  display: grid;
-  min-width: 145px;
-  gap: 6px;
-  background: #050505;
-  color: #fff;
-  padding: 13px 15px;
-}
-
-.map-status span,
-.map-status small {
-  color: #a8a8a1;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-
-.map-status strong {
-  font-family: var(--display);
-  font-size: 20px;
-  letter-spacing: -0.05em;
 }
 
 .stats-grid {
