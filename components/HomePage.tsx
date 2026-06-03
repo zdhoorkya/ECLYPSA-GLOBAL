@@ -7,6 +7,9 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import type { CareerItem, NewsItem } from "@/lib/firebase";
+import { GlassButton, GlassFilter, SocialGlassDock, type SocialLink } from "@/components/ui/liquid-glass";
+import { SplineScene } from "@/components/ui/spline-scene";
+import { Spotlight } from "@/components/ui/spotlight";
 
 const isFirebaseConfigured = Boolean(
   process.env.NEXT_PUBLIC_FIREBASE_API_KEY &&
@@ -122,7 +125,21 @@ const defaultCareers: CareerItem[] = [
   { id: "04", title: "Investment Associate", location: "Mumbai", type: "Full-time" },
 ];
 
+const eclypsaSocialLinks: SocialLink[] = [
+  { platform: "pinterest", label: "ZDHOORKYA on Pinterest", href: "https://www.pinterest.com/zdhoorkya/" },
+  { platform: "instagram", label: "ZDHOORKYA on Instagram", href: "https://www.instagram.com/zdhoorkya/" },
+  { platform: "x", label: "ZDHOORKYA on X", href: "https://x.com/zdhoorkya" },
+];
+
+const primplaSocialLinks: SocialLink[] = [
+  { platform: "instagram", label: "PRIMPLA AI on Instagram", href: "https://www.instagram.com/primplaai/" },
+  { platform: "x", label: "PRIMPLA AI on X", href: "https://x.com/primplaai" },
+];
+
+const heroSplineScene = "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode";
+
 const navItems = [
+  ["Socials", "#socials"],
   ["Ecosystem", "#ecosystem"],
   ["Vision", "#vision"],
   ["Impact", "#impact"],
@@ -375,6 +392,7 @@ export default function HomePage() {
 
   return (
     <div ref={root}>
+      <GlassFilter />
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
@@ -442,7 +460,7 @@ export default function HomePage() {
       </AnimatePresence>
 
       <main id="main-content">
-        <section className="hero" id="hero">
+        <section className="hero hero-enhanced" id="hero">
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-symbol" aria-hidden="true">
             <Image src="/brand/mark-black.png" fill priority sizes="(max-width: 767px) 66vw, 38vw" alt="" />
@@ -451,26 +469,52 @@ export default function HomePage() {
             <span>INDEPENDENT GLOBAL ENTERPRISE</span>
             <span>EST. MMXXVI</span>
           </div>
-          <div className="hero-copy">
-            <p className="eyebrow hero-enter">BUILDING INDUSTRIES THAT SHAPE TOMORROW</p>
-            <h1 aria-label="ECLYPSA GLOBAL">
-              <span className="hero-line">{splitLetters("ECLYPSA")}</span>
-              <span className="hero-line">{splitLetters("GLOBAL")}</span>
-            </h1>
-            <div className="hero-bottom hero-enter">
-              <p>
-                A global ecosystem of companies built to endure, expand, and move civilization
-                forward.
-              </p>
-              <div className="hero-actions">
-                <button className="button button-dark" data-magnetic onClick={() => scrollTo("#ecosystem")}>
-                  <span>Explore Ecosystem</span>
-                  <Arrow />
-                </button>
-                <button className="button button-light" data-magnetic onClick={() => scrollTo("#vision")}>
-                  <span>Our Vision</span>
-                  <Arrow />
-                </button>
+          <div className="hero-content">
+            <div className="hero-copy">
+              <p className="eyebrow hero-enter">BUILDING INDUSTRIES THAT SHAPE TOMORROW</p>
+              <h1 aria-label="ECLYPSA GLOBAL">
+                <span className="hero-line">{splitLetters("ECLYPSA")}</span>
+                <span className="hero-line">{splitLetters("GLOBAL")}</span>
+              </h1>
+              <div className="hero-bottom hero-enter">
+                <p>
+                  A global ecosystem of companies built to endure, expand, and move civilization
+                  forward.
+                </p>
+                <div className="hero-actions">
+                  <button className="button button-dark" data-magnetic onClick={() => scrollTo("#ecosystem")}>
+                    <span>Explore Ecosystem</span>
+                    <Arrow />
+                  </button>
+                  <button className="button button-light" data-magnetic onClick={() => scrollTo("#vision")}>
+                    <span>Our Vision</span>
+                    <Arrow />
+                  </button>
+                </div>
+              </div>
+              <div className="hero-socials hero-enter" aria-label="ECLYPSA social links">
+                <div>
+                  <span className="hero-social-label">ZDHOORKYA / ECLYPSA SIGNAL</span>
+                  <SocialGlassDock links={eclypsaSocialLinks} />
+                </div>
+                <div>
+                  <span className="hero-social-label">PRIMPLA AI SIGNAL</span>
+                  <SocialGlassDock links={primplaSocialLinks} />
+                </div>
+              </div>
+            </div>
+            <div className="hero-spline-card hero-enter" aria-label="Interactive ECLYPSA 3D command scene">
+              <Spotlight className="-top-44 left-0 md:left-32 md:-top-24" fill="white" />
+              <div className="hero-spline-meta">
+                <span>LIVE ECOSYSTEM INTERFACE</span>
+                <span>AI / MOBILITY / ENERGY</span>
+              </div>
+              <div className="hero-spline-stage">
+                <SplineScene scene={heroSplineScene} className="h-full w-full" />
+              </div>
+              <div className="hero-spline-footer">
+                <span>GLOBAL COMMAND SURFACE</span>
+                <GlassButton href="https://zdhoorkya.com">Enter ZDHOORKYA</GlassButton>
               </div>
             </div>
           </div>
@@ -508,11 +552,40 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="social-section section-shell" id="socials">
+          <div className="social-section-heading reveal">
+            <p className="section-index">02 / SOCIAL SIGNALS</p>
+            <h2>Follow the ecosystem.</h2>
+            <p>
+              Official social channels for ECLYPSA&apos;s operating network and PRIMPLA AI&apos;s
+              independent intelligence signal.
+            </p>
+          </div>
+          <div className="social-grid">
+            <article className="social-card reveal">
+              <div>
+                <span>ZDHOORKYA / ECLYPSA</span>
+                <h3>Global build signals.</h3>
+                <p>Pinterest, Instagram, and X updates from the core ECLYPSA operating network.</p>
+              </div>
+              <SocialGlassDock links={eclypsaSocialLinks} />
+            </article>
+            <article className="social-card social-card-dark reveal">
+              <div>
+                <span>PRIMPLA AI</span>
+                <h3>AI research signal.</h3>
+                <p>Dedicated Instagram and X channels for PRIMPLA AI announcements and product direction.</p>
+              </div>
+              <SocialGlassDock links={primplaSocialLinks} />
+            </article>
+          </div>
+        </section>
+
         <section className="ecosystem" id="ecosystem">
           <div className="ecosystem-pin">
             <div className="ecosystem-heading section-shell">
               <div>
-                <p className="section-index">02 / THE ECOSYSTEM</p>
+                <p className="section-index">03 / THE ECOSYSTEM</p>
                 <h2>One vision.<br />Many frontiers.</h2>
               </div>
               <p>
@@ -572,7 +645,7 @@ export default function HomePage() {
           </div>
           <div className="section-shell vision-inner">
             <div className="vision-heading reveal">
-              <p className="section-index">03 / OUR VISION</p>
+              <p className="section-index">04 / OUR VISION</p>
               <h2>A CENTURY,<br /><em>IN MOTION.</em></h2>
               <p>
                 We measure progress differently: in decades of consequence, not moments of
@@ -596,7 +669,7 @@ export default function HomePage() {
         <section className="impact section-shell" id="impact">
           <div className="impact-heading reveal">
             <div>
-              <p className="section-index">04 / GLOBAL IMPACT</p>
+              <p className="section-index">05 / GLOBAL IMPACT</p>
               <h2>BUILT HERE.<br /><em>DESIGNED FOR EVERYWHERE.</em></h2>
             </div>
             <p>
@@ -635,7 +708,7 @@ export default function HomePage() {
 
         <section className="newsroom section-shell" id="newsroom">
           <div className="section-heading reveal">
-            <p className="section-index">05 / NEWSROOM</p>
+            <p className="section-index">06 / NEWSROOM</p>
             <h2>Ideas in motion.</h2>
             <p>Perspectives, dispatches, and signals from across the ECLYPSA ecosystem.</p>
           </div>
@@ -664,7 +737,7 @@ export default function HomePage() {
         <section className="careers" id="careers">
           <div className="section-shell careers-inner">
             <div className="careers-heading reveal">
-              <p className="section-index">06 / CAREERS</p>
+              <p className="section-index">07 / CAREERS</p>
               <h2>DO THE WORK<br /><em>THAT OUTLASTS YOU.</em></h2>
               <p>
                 We are building a team for people who think deeply, execute precisely, and choose
@@ -695,7 +768,7 @@ export default function HomePage() {
         <div className="section-shell">
           <div className="footer-top">
             <div className="footer-intro">
-              <p className="section-index">07 / CONTACT</p>
+              <p className="section-index">08 / CONTACT</p>
               <h2>LET&apos;S BUILD<br /><em>BEYOND NOW.</em></h2>
               <p>For partnerships, opportunities, and meaningful conversations.</p>
             </div>

@@ -253,10 +253,10 @@ button {
 
 .hero {
   position: relative;
-  display: flex;
+  display: grid;
   min-height: 100svh;
   overflow: hidden;
-  align-items: flex-end;
+  align-items: end;
   padding: 118px 24px 36px;
 }
 
@@ -306,7 +306,14 @@ button {
 
 .hero-copy {
   position: relative;
+  width: 100%;
+}
+
+.hero-content {
+  position: relative;
   z-index: 2;
+  display: grid;
+  gap: 28px;
   width: 100%;
 }
 
@@ -357,6 +364,104 @@ button {
 
 .hero-actions .button {
   width: 100%;
+}
+
+.hero-socials {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.hero-socials > div {
+  display: grid;
+  gap: 8px;
+}
+
+.hero-social-label {
+  color: #777772;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.hero-spline-card {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 30px;
+  background: #050505;
+  color: #fff;
+  isolation: isolate;
+}
+
+.hero-spline-card::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 6%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 6%) 1px, transparent 1px);
+  background-size: 25% 25%;
+  content: "";
+  mask-image: linear-gradient(to bottom, #000, transparent 82%);
+  pointer-events: none;
+}
+
+.hero-spline-stage {
+  position: absolute;
+  inset: 48px -42px 56px;
+  z-index: 2;
+}
+
+.hero-spline-stage canvas {
+  outline: none;
+}
+
+.hero-spline-meta,
+.hero-spline-footer {
+  position: absolute;
+  z-index: 4;
+  right: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #b9b9b2;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.hero-spline-meta {
+  top: 16px;
+}
+
+.hero-spline-footer {
+  bottom: 14px;
+}
+
+.loader {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-top-color: #fff;
+  border-radius: 999px;
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spotlight {
+  from { opacity: 0; transform: translate(-42%, -62%) rotate(-35deg); }
+  to { opacity: 1; transform: translate(-20%, -42%) rotate(-20deg); }
+}
+
+.animate-spotlight {
+  animation: spotlight 2.2s ease 0.35s 1 forwards;
 }
 
 .hero-aside {
@@ -440,6 +545,89 @@ button {
 
 @keyframes marquee {
   to { transform: translateX(-50%); }
+}
+
+.social-section {
+  padding-block: 104px 98px;
+}
+
+.social-section-heading {
+  display: grid;
+  gap: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.social-section-heading h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(4rem, 17vw, 7rem);
+  font-weight: 650;
+  letter-spacing: -0.105em;
+  line-height: 0.86;
+}
+
+.social-section-heading p:last-child {
+  max-width: 420px;
+  margin: 0;
+  color: #5a5a55;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.social-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.social-card {
+  display: grid;
+  gap: 34px;
+  min-height: 330px;
+  align-content: space-between;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #f5f5f2;
+  padding: 22px;
+}
+
+.social-card-dark {
+  background: #050505;
+  color: #fff;
+}
+
+.social-card span {
+  color: #74746f;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.social-card-dark span {
+  color: #a6a69f;
+}
+
+.social-card h3 {
+  max-width: 410px;
+  margin: 20px 0 0;
+  font-family: var(--display);
+  font-size: 44px;
+  font-weight: 650;
+  letter-spacing: -0.08em;
+  line-height: 0.9;
+}
+
+.social-card p {
+  max-width: 380px;
+  margin: 18px 0 0;
+  color: #666661;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.social-card-dark p {
+  color: #aaa9a2;
 }
 
 .ecosystem {
@@ -1103,6 +1291,15 @@ h2 em {
     min-width: 190px;
   }
 
+  .hero-socials {
+    grid-template-columns: auto auto;
+    align-items: end;
+  }
+
+  .hero-spline-card {
+    min-height: 430px;
+  }
+
   .intro {
     padding-top: 144px;
   }
@@ -1119,6 +1316,34 @@ h2 em {
   .marquee {
     width: calc(100% + 80px);
     margin-left: -40px;
+  }
+
+  .social-section {
+    padding-block: 126px 112px;
+  }
+
+  .social-section-heading {
+    grid-template-columns: 1fr 320px;
+    align-items: end;
+  }
+
+  .social-section-heading .section-index {
+    grid-column: 1 / -1;
+  }
+
+  .social-section-heading h2 {
+    font-size: clamp(5.2rem, 9vw, 8rem);
+  }
+
+  .social-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 48px;
+  }
+
+  .social-card {
+    min-height: 390px;
+    padding: 28px;
   }
 
   .ecosystem-pin {
@@ -1247,7 +1472,7 @@ h2 em {
 
   .desktop-nav {
     display: flex;
-    gap: 25px;
+    gap: 21px;
   }
 
   .desktop-nav button {
@@ -1293,12 +1518,26 @@ h2 em {
   }
 
   .hero h1 {
-    font-size: clamp(8rem, 15.8vw, 17rem);
+    font-size: clamp(6.4rem, 10.6vw, 13rem);
   }
 
   .hero-bottom {
-    width: min(100%, 920px);
+    width: min(100%, 780px);
     margin-top: 40px;
+  }
+
+  .hero-content {
+    grid-template-columns: minmax(0, 1fr) minmax(390px, 0.48fr);
+    align-items: end;
+    gap: 42px;
+  }
+
+  .hero-spline-card {
+    min-height: min(62vh, 620px);
+  }
+
+  .hero-spline-stage {
+    inset: 58px -68px 68px;
   }
 
   .hero-aside {
@@ -1328,6 +1567,14 @@ h2 em {
 
   .intro-title {
     font-size: clamp(8rem, 14vw, 14rem);
+  }
+
+  .social-section-heading h2 {
+    font-size: clamp(5rem, 7vw, 8rem);
+  }
+
+  .social-card h3 {
+    font-size: 58px;
   }
 
   .ecosystem {
